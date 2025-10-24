@@ -1,6 +1,6 @@
 // Initialize EmailJS
 (function(){
-  emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+  emailjs.init("NZtGIQlEjZc8BEAU1"); // Replace with your EmailJS public key
 })();
 
 const adoptButton = document.getElementById("adoptButton");
@@ -17,7 +17,7 @@ adoptForm.addEventListener("submit", function(e) {
   e.preventDefault();
   statusEl.textContent = "Sending...";
 
-  emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+  emailjs.sendForm("service_jwhkhbk", "template_c2pztel", this)
     .then(() => {
       statusEl.textContent = "Your adoption request has been sent! 💌";
       adoptForm.reset();
