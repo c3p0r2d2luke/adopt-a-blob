@@ -60,34 +60,8 @@
     <p>© 2025 Adopt-a-Blob. Handmade with care and creativity 🎨</p>
   </footer>
 
-  <script>
-    const adoptButton = document.getElementById("adoptButton");
-    const formSection = document.getElementById("formSection");
-    const adoptForm = document.getElementById("adoptForm");
-    const statusEl = document.getElementById("status");
-
-    adoptButton.addEventListener("click", () => {
-      formSection.classList.toggle("hidden");
-      formSection.scrollIntoView({ behavior: "smooth" });
-    });
-
-    adoptForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(adoptForm));
-      statusEl.textContent = "Sending...";
-      try {
-        const res = await fetch("/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        });
-        const msg = await res.text();
-        statusEl.textContent = msg;
-        adoptForm.reset();
-      } catch (err) {
-        statusEl.textContent = "Something went wrong. Try again later.";
-      }
-    });
-  </script>
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
