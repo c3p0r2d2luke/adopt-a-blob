@@ -1,6 +1,6 @@
 // Initialize EmailJS
 (function(){
-  emailjs.init("NZtGIQlEjZc8BEAU1"); // Replace with your EmailJS public key
+  emailjs.init("NZtGIQlEjZc8BEAU1"); // Your public key
 })();
 
 const adoptButton = document.getElementById("adoptButton");
@@ -22,7 +22,13 @@ adoptForm.addEventListener("submit", function(e) {
       statusEl.textContent = "Your adoption request has been sent! 💌";
       adoptForm.reset();
     }, (error) => {
-      console.error(error);
-      statusEl.textContent = "Error sending email. Please try again later.";
+      console.error("EmailJS Error:", error);
+
+      // Show a more detailed message on the page
+      if (error && error.text) {
+        statusEl.textContent = "Error sending email: " + error.text;
+      } else {
+        statusEl.textContent = "Error sending email. Check console for details.";
+      }
     });
 });
