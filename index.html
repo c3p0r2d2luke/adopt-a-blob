@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopt-a-Blob</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 Adopt-a-Blob</h1>
+    <p>Handmade clay creatures looking for a loving home 💕</p>
+  </header>
+
+  <main>
+    <div class="blob-pic"></div>
+
+    <section class="details">
+      <h2>About the Blobs</h2>
+      <p>
+        Adopt-a-Blob is a child-centered business featuring small, handcrafted clay creatures that I designed myself.
+      </p>
+      <p>Each box includes:</p>
+      <ul>
+        <li>🩵 One clay blob</li>
+        <li>💤 A tiny blanket</li>
+        <li>🎟️ A scratch-off ticket</li>
+        <li>🧸 A mini teddy bear</li>
+        <li>🍪 A small food accessory</li>
+        <li>✨ Everything tucked in a colorful envelope</li>
+      </ul>
+      <p class="price">💖 Adoption Fee: $5</p>
+      <p>Custom blobs (pre-made) take about a week to dry (at least 5 days).</p>
+
+      <button id="adoptButton">Adopt a Blob!</button>
+    </section>
+
+    <section id="formSection" class="hidden">
+      <h2>Adoption Form</h2>
+      <form id="adoptForm">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="color">Preferred Blob Color:</label>
+        <input type="text" id="color" name="color" placeholder="e.g. blue, pink, mint" required>
+
+        <label for="message">Extra Notes:</label>
+        <textarea id="message" name="message" placeholder="Any special requests?"></textarea>
+
+        <button type="submit">Send Adoption Request</button>
+      </form>
+      <p id="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Adopt-a-Blob. Handmade with care and creativity 🎨</p>
+  </footer>
+
+  <script>
+    const adoptButton = document.getElementById("adoptButton");
+    const formSection = document.getElementById("formSection");
+    const adoptForm = document.getElementById("adoptForm");
+    const statusEl = document.getElementById("status");
+
+    adoptButton.addEventListener("click", () => {
+      formSection.classList.toggle("hidden");
+      formSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    adoptForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(adoptForm));
+      statusEl.textContent = "Sending...";
+      try {
+        const res = await fetch("/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const msg = await res.text();
+        statusEl.textContent = msg;
+        adoptForm.reset();
+      } catch (err) {
+        statusEl.textContent = "Something went wrong. Try again later.";
+      }
+    });
+  </script>
+</body>
+</html>
